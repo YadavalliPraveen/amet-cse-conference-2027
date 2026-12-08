@@ -6,7 +6,7 @@ const crypto = require('crypto');
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const isProduction = process.env.NODE_ENV === 'production';
-const ADMIN_KEY = process.env.ADMIN_KEY || (isProduction ? null : 'ametcse2026');
+const ADMIN_KEY = (process.env.ADMIN_KEY || (isProduction ? '' : 'ametcse2026')).trim();
 const REGISTRATION_FEE = 500;
 const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
