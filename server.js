@@ -388,7 +388,7 @@ app.post('/api/register', upload.fields([
     return res.status(201).json({
       success: true,
       registrationId: registration.id,
-      message: 'Thank you for registering for the National Conference on Emerging Trends in Artificial Intelligence, Data Science and Intelligent Computing (NCET-AIDS 2026). Your registration details and submitted documents have been received successfully. Further communication will be sent to your registered email ID.',
+      message: 'Thank you for registering for the National Conference on Emerging Trends in Artificial Intelligence, Data Science and Intelligent Computing (NCET-AIDS 2027). Your registration details and submitted documents have been received successfully. Further communication will be sent to your registered email ID.',
       data: registration
     });
   } catch (err) {
@@ -692,7 +692,7 @@ app.use((req, res) => {
 
 app.listen(PORT, () => {
   console.log('================================================================');
-  console.log(`AMET NCET-AIDS 2026 Conference Portal is running!`);
+  console.log(`AMET NCET-AIDS 2027 Conference Portal is running!`);
   console.log(`Listening on port ${PORT}`);
   if (!isProduction) console.log('Development admin passcode is enabled. Set ADMIN_KEY before deployment.');
   console.log('================================================================');
