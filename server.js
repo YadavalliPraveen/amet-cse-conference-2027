@@ -10,7 +10,7 @@ const ADMIN_KEY = process.env.ADMIN_KEY || (isProduction ? null : 'ametcse2026')
 const REGISTRATION_FEE = 500;
 const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
-const SUPABASE_BUCKET = process.env.SUPABASE_BUCKET || 'conference-files';
+const SUPABASE_BUCKET = process.env.SUPABASE_BUCKET || 'ncet-aids-files';
 
 if (!ADMIN_KEY) {
   throw new Error('ADMIN_KEY environment variable is required in production.');
@@ -59,7 +59,7 @@ async function supabaseRequest(endpoint, options = {}) {
 
 async function getRegistrations() {
   return supabaseRequest(
-    `/rest/v1/registrations?select=*&order=created_at.desc`,
+    `/rest/v1/ncet_aids_registrations?select=*&order=created_at.desc`,
     { headers: { Accept: 'application/json' } }
   );
 }
@@ -217,7 +217,7 @@ const upload = multer({
 
 app.get('/api/health', async (req, res) => {
   try {
-    await supabaseRequest('/rest/v1/registrations?select=registration_id&limit=1', {
+    await supabaseRequest('/rest/v1/ncet_aids_registrations?select=registration_id&limit=1', {
       headers: { Accept: 'application/json' }
     });
     res.json({ status: 'ok', database: 'supabase' });
@@ -318,7 +318,7 @@ app.post('/api/register', upload.fields([
     }
 
     const existing = await supabaseRequest(
-      `/rest/v1/registrations?transaction_number=eq.${encodeURIComponent(transactionNumber)}&select=registration_id&limit=1`,
+      `/rest/v1/ncet_aids_registrations?transaction_number=eq.${encodeURIComponent(transactionNumber)}&select=registration_id&limit=1`,
       { headers: { Accept: 'application/json' } }
     );
     if (existing.length) {
@@ -366,7 +366,7 @@ app.post('/api/register', upload.fields([
 
     let inserted;
     try {
-      inserted = await supabaseRequest('/rest/v1/registrations?select=*', {
+      inserted = await supabaseRequest('/rest/v1/ncet_aids_registrations?select=*', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -437,7 +437,7 @@ app.get('/api/admin/files/:type/:filename', requireAdmin, async (req, res) => {
 
   try {
     const rows = await supabaseRequest(
-      `/rest/v1/registrations?select=abstract_file_path,payment_proof_path&${req.params.type === 'abstracts' ? 'abstract_file_path' : 'payment_proof_path'}=like.${encodeURIComponent('%/' + filename)}&limit=1`,
+      `/rest/v1/ncet_aids_registrations?select=abstract_file_path,payment_proof_path&${req.params.type === 'abstracts' ? 'abstract_file_path' : 'payment_proof_path'}=like.${encodeURIComponent('%/' + filename)}&limit=1`,
       { headers: { Accept: 'application/json' } }
     );
 
@@ -500,7 +500,7 @@ app.patch('/api/admin/registrations/:id/status', requireAdmin, async (req, res) 
 
   try {
     const updated = await supabaseRequest(
-      `/rest/v1/registrations?registration_id=eq.${encodeURIComponent(id)}&select=*`,
+      `/rest/v1/ncet_aids_registrations?registration_id=eq.${encodeURIComponent(id)}&select=*`,
       {
         method: 'PATCH',
         headers: {
@@ -526,7 +526,7 @@ app.post('/api/admin/registrations/:id/paper-update-link', requireAdmin, async (
   const id = String(req.params.id || '').trim();
   try {
     const existing = await supabaseRequest(
-      `/rest/v1/registrations?registration_id=eq.${encodeURIComponent(id)}&select=registration_id,is_presenting_paper&limit=1`,
+      `/rest/v1/ncet_aids_registrations?registration_id=eq.${encodeURIComponent(id)}&select=registration_id,is_presenting_paper&limit=1`,
       { headers: { Accept: 'application/json' } }
     );
     if (!existing.length) return res.status(404).json({ error: 'Registration not found.' });
@@ -535,7 +535,7 @@ app.post('/api/admin/registrations/:id/paper-update-link', requireAdmin, async (
     const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
     const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
     const updated = await supabaseRequest(
-      `/rest/v1/registrations?registration_id=eq.${encodeURIComponent(id)}&select=registration_id`,
+      `/rest/v1/ncet_aids_registrations?registration_id=eq.${encodeURIComponent(id)}&select=registration_id`,
       {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
@@ -557,7 +557,7 @@ app.get('/api/paper-update/:token', async (req, res) => {
   const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
   try {
     const rows = await supabaseRequest(
-      `/rest/v1/registrations?paper_update_token_hash=eq.${tokenHash}&paper_update_token_expires_at=gt.${encodeURIComponent(new Date().toISOString())}&select=registration_id,participant_name,paper_title,thematic_track&limit=1`,
+      `/rest/v1/ncet_aids_registrations?paper_update_token_hash=eq.${tokenHash}&paper_update_token_expires_at=gt.${encodeURIComponent(new Date().toISOString())}&select=registration_id,participant_name,paper_title,thematic_track&limit=1`,
       { headers: { Accept: 'application/json' } }
     );
     if (!rows.length) return res.status(404).json({ error: 'This update link is invalid, expired, or already used. Please contact the conference committee.' });
@@ -591,7 +591,7 @@ app.post('/api/paper-update/:token', upload.fields([{ name: 'abstractFile', maxC
 
   try {
     const existing = await supabaseRequest(
-      `/rest/v1/registrations?paper_update_token_hash=eq.${tokenHash}&paper_update_token_expires_at=gt.${encodeURIComponent(new Date().toISOString())}&select=registration_id&limit=1`,
+      `/rest/v1/ncet_aids_registrations?paper_update_token_hash=eq.${tokenHash}&paper_update_token_expires_at=gt.${encodeURIComponent(new Date().toISOString())}&select=registration_id&limit=1`,
       { headers: { Accept: 'application/json' } }
     );
     if (!existing.length) return res.status(404).json({ error: 'This update link is invalid, expired, or already used. Please contact the conference committee.' });
@@ -599,7 +599,7 @@ app.post('/api/paper-update/:token', upload.fields([{ name: 'abstractFile', maxC
     const uploaded = await uploadToSupabase(abstractFile, 'abstracts');
     uploadedAbstractPath = uploaded.storagePath;
     const patched = await supabaseRequest(
-      `/rest/v1/registrations?paper_update_token_hash=eq.${tokenHash}&paper_update_token_expires_at=gt.${encodeURIComponent(new Date().toISOString())}&select=registration_id`,
+      `/rest/v1/ncet_aids_registrations?paper_update_token_hash=eq.${tokenHash}&paper_update_token_expires_at=gt.${encodeURIComponent(new Date().toISOString())}&select=registration_id`,
       {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
@@ -692,7 +692,7 @@ app.use((req, res) => {
 
 app.listen(PORT, () => {
   console.log('================================================================');
-  console.log(`AMET AI & Future of Enterprise Conference Portal is running!`);
+  console.log(`AMET NCET-AIDS 2026 Conference Portal is running!`);
   console.log(`Listening on port ${PORT}`);
   if (!isProduction) console.log('Development admin passcode is enabled. Set ADMIN_KEY before deployment.');
   console.log('================================================================');
