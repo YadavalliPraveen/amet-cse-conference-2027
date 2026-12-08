@@ -388,7 +388,7 @@ app.post('/api/register', upload.fields([
     return res.status(201).json({
       success: true,
       registrationId: registration.id,
-      message: 'Thank you for registering for the National Conference on Artificial Intelligence and the Future of Enterprise. Your registration details and submitted documents have been received successfully. Further communication will be sent to your registered email ID.',
+      message: 'Thank you for registering for the National Conference on Emerging Trends in Artificial Intelligence, Data Science and Intelligent Computing (NCET-AIDS 2026). Your registration details and submitted documents have been received successfully. Further communication will be sent to your registered email ID.',
       data: registration
     });
   } catch (err) {
@@ -664,7 +664,7 @@ app.get('/api/admin/export', requireAdmin, async (req, res) => {
 
     const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(row => row.join(','))].join('\r\n');
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', 'attachment; filename="AMET_Conference_Registrations_2026.csv"');
+    res.setHeader('Content-Disposition', 'attachment; filename="AMET_NCET_AIDS_2027_Registrations.csv"');
     res.setHeader('Cache-Control', 'no-store');
     res.send(csvContent);
   } catch (err) {
