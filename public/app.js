@@ -291,21 +291,17 @@ async function handleFormSubmit(e) {
     return;
   }
 
-  const formData = new FormData(form);
-  // Convert the institution dropdown + conditional text field into the single
-  // `institution` value expected by the existing backend and database.
-  const institutionChoice = formData.get('institutionChoice');
-  const institutionOther = String(formData.get('institutionOther') || '').trim();
-  const institutionValue = institutionChoice === 'Others' ? institutionOther : institutionChoice;
-  formData.delete('institutionChoice');
-  formData.delete('institutionOther');
-  formData.set('institution', institutionValue || '');
+  
+const formData = new FormData(form);
+const institutionValue = String(formData.get('institution') || '').trim();
 
-  if (!institutionValue) {
-    alert('Please enter your institution name.');
-    document.getElementById('institutionOther').focus();
-    return;
-  }
+if (!institutionValue) {
+  alert('Please enter your institution name.');
+  document.getElementById('institution').focus();
+  return;
+}
+
+formData.set('institution', institutionValue);
 
   // Disable button & show spinner
   submitBtn.disabled = true;
