@@ -1,0 +1,361 @@
+/* Custom Styles & Utilities for AMET AI Conference */
+
+@layer utilities {
+  .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Active State for Paper Toggle */
+.paper-presenting-toggle.active-paper-toggle {
+  border-color: #0B2545;
+  background-color: #EEF4F8;
+}
+
+.paper-presenting-toggle.active-paper-toggle .icon-check {
+  color: #0B2545;
+}
+
+/* Print Optimization for Registration Pass */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #successModal, #successModal * {
+    visibility: visible;
+  }
+
+  #successModal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: auto;
+    background: white !important;
+    padding: 0;
+    margin: 0;
+  }
+
+  #receiptContent button {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Main navigation refinement
+   Keeps the existing branding/content but prevents the logo, links and CTA
+   from competing for the same horizontal space.
+   -------------------------------------------------------------------------- */
+.main-site-header {
+  --nav-blue: #0B2545;
+  --nav-navy: #13315C;
+  --nav-border: #e2e8f0;
+}
+
+.main-nav-shell {
+  position: relative;
+}
+
+.main-nav-row {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.brand-lockup {
+  flex: 0 0 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 44px;
+  flex: 0 0 1px;
+  background: var(--nav-border);
+}
+
+.brand-university {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+  white-space: nowrap;
+}
+
+.brand-department {
+  color: #EE6C4D;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.brand-name {
+  color: var(--nav-blue);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.brand-location {
+  color: #64748b;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.brand-partner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-left: 2px;
+}
+
+.brand-partner-label {
+  color: #94a3b8;
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand-partner-logo {
+  width: 150px;
+  height: auto;
+  max-height: 34px;
+}
+
+.primary-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(15px, 1.55vw, 28px);
+}
+
+.nav-link {
+  flex: 0 0 auto;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color .2s ease, transform .2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--nav-blue);
+  transform: translateY(-1px);
+}
+
+.nav-break {
+  display: block;
+}
+
+.register-nav-button {
+  flex: 0 0 auto;
+  min-width: 142px;
+  min-height: 54px;
+  padding: 9px 15px;
+  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--nav-blue), var(--nav-navy));
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration: none;
+  box-shadow: 0 5px 12px rgba(11, 37, 69, .18);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.register-nav-button:hover,
+.register-nav-button:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(11, 37, 69, .24);
+  background: linear-gradient(135deg, #134074, #0B2545);
+}
+
+.register-break {
+  display: block;
+}
+
+.mobile-menu-button,
+.mobile-navigation {
+  display: none;
+}
+
+/* Keep the desktop header comfortable at common laptop/tablet widths. */
+@media (max-width: 1279px) {
+  .main-nav-row {
+    gap: 14px;
+  }
+
+  .brand-partner-logo {
+    width: 126px;
+  }
+
+  .primary-nav {
+    gap: 12px;
+  }
+
+  .nav-link {
+    font-size: 12px;
+  }
+
+  .register-nav-button {
+    min-width: 124px;
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+}
+
+/* At smaller widths use a proper menu instead of squeezing the navigation. */
+@media (max-width: 1100px) {
+  .main-nav-row {
+    min-height: 70px;
+  }
+
+  .primary-nav,
+  .register-nav-button {
+    display: none;
+  }
+
+  .mobile-menu-button {
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--nav-blue);
+    background: #fff;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+  }
+
+  .mobile-menu-button:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+  }
+
+  .mobile-navigation {
+    padding: 8px 0 16px;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  .mobile-navigation.is-open {
+    display: grid;
+    gap: 4px;
+  }
+
+  .mobile-nav-link {
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .mobile-nav-link:hover {
+    background: #f8fafc;
+    color: var(--nav-blue);
+  }
+
+  .mobile-register-button {
+    margin-top: 5px;
+    padding: 12px 14px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--nav-blue), var(--nav-navy));
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .main-nav-row {
+    min-height: 64px;
+  }
+
+  .brand-logo {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+
+  .brand-university {
+    display: none;
+  }
+
+  .brand-divider {
+    display: none;
+  }
+
+  .brand-partner {
+    padding-left: 0;
+  }
+
+  .brand-partner-label {
+    display: none;
+  }
+
+  .brand-partner-logo {
+    width: 125px;
+    max-height: 30px;
+  }
+
+  .main-nav-shell {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}

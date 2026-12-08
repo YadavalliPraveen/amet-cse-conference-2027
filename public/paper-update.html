@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Submit Paper Details | AMET NCET-AIDS 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { amet: { blue: '#0B2545', navy: '#13315C', teal: '#134074', accent: '#EE6C4D', gold: '#F4A261', light: '#EEF4F8' } }, fontFamily: { sans: ['Arial', 'sans-serif'] } } };
+  </script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 font-sans">
+  <header class="bg-amet-blue text-white px-4 py-5">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="text-xl sm:text-2xl font-bold">AMET NCET-AIDS 2026 Conference</h1>
+      <p class="text-sm text-slate-200 mt-1">Paper Presentation Details & Abstract Submission</p>
+    </div>
+  </header>
+  <main class="max-w-3xl mx-auto px-4 py-8">
+    <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-8">
+      <div id="loading" class="text-sm text-slate-600">Validating your secure update link…</div>
+      <div id="invalid" class="hidden text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-4"></div>
+      <div id="formArea" class="hidden">
+        <p class="text-sm text-slate-600">Registration ID: <strong id="registrationId" class="text-amet-blue"></strong></p>
+        <h2 class="text-lg font-bold mt-2">Hello, <span id="participantName"></span></h2>
+        <p class="text-sm text-slate-600 mt-2">Your registration was recorded as Attendee. Use this form to submit your paper presentation details. Your existing registration ID and payment details will not change.</p>
+        <form id="paperUpdateForm" class="mt-6 space-y-5" enctype="multipart/form-data">
+          <div>
+            <label for="paperTitle" class="block text-sm font-semibold mb-2">Paper title <span class="text-rose-600">*</span></label>
+            <textarea id="paperTitle" name="paperTitle" rows="3" required maxlength="300" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-amet-blue" placeholder="Enter your full research paper title"></textarea>
+          </div>
+          <div>
+            <label for="thematicTrack" class="block text-sm font-semibold mb-2">Thematic track <span class="text-rose-600">*</span></label>
+            <select id="thematicTrack" name="thematicTrack" required class="w-full border border-slate-300 rounded-xl p-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amet-blue">
+              <option value="">Select your track</option>
+              <option value="Artificial Intelligence &amp; Intelligent Computing">Artificial Intelligence &amp; Intelligent Computing</option>
+              <option value="Data Science &amp; Emerging Technologies">Data Science &amp; Emerging Technologies</option>
+            </select>
+            <input id="thematicTrackOther" name="thematicTrackOther" type="text" maxlength="120" class="hidden mt-3 w-full border border-slate-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-amet-blue" placeholder="Please specify your thematic area">
+          </div>
+          <div>
+            <label for="numAuthors" class="block text-sm font-semibold mb-2">Number of authors</label>
+            <input id="numAuthors" name="numAuthors" type="number" min="1" max="10" value="1" required class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-amet-blue">
+          </div>
+          <div>
+            <label for="coAuthors" class="block text-sm font-semibold mb-2">Co-author names (if any)</label>
+            <textarea id="coAuthors" name="coAuthors" rows="2" maxlength="1000" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-amet-blue" placeholder="Enter co-author names, if applicable"></textarea>
+          </div>
+          <div>
+            <label for="abstractFile" class="block text-sm font-semibold mb-2">Upload abstract <span class="text-rose-600">*</span></label>
+            <input id="abstractFile" name="abstractFile" type="file" accept=".pdf,.doc,.docx" required class="block w-full text-sm border border-slate-300 rounded-xl p-3">
+            <p class="text-xs text-slate-500 mt-2">Accepted formats: PDF, DOC, DOCX. Maximum file size: 15 MB.</p>
+          </div>
+          <div id="message" class="hidden text-sm rounded-xl p-3"></div>
+          <button id="submitButton" type="submit"
+            style="background-color: #2563eb; color: #ffffff; border: none; cursor: pointer;"
+            class="w-full font-semibold rounded-xl px-5 py-3 text-sm">
+            Submit Paper Details
+        </button>        
+        </form>
+      </div>
+      <div id="success" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-5">
+        <h2 class="font-bold text-emerald-900">Submission successful</h2>
+        <p class="text-sm text-emerald-800 mt-2" id="successMessage"></p>
+        <p class="text-sm text-emerald-800 mt-2">Your original registration and payment details have been preserved. You do not need to register again or pay again.</p>
+      </div>
+    </section>
+    <p class="text-xs text-slate-500 mt-4">If this link has expired or has already been used, contact the conference committee.</p>
+  </main>
+  <script>
+    (() => {
+      const token = new URLSearchParams(window.location.search).get('token') || '';
+      const loading = document.getElementById('loading');
+      const invalid = document.getElementById('invalid');
+      const formArea = document.getElementById('formArea');
+      const form = document.getElementById('paperUpdateForm');
+      const message = document.getElementById('message');
+      const submitButton = document.getElementById('submitButton');
+      const trackSelect = document.getElementById('thematicTrack');
+      const trackOther = document.getElementById('thematicTrackOther');
+      trackSelect.addEventListener('change', () => { trackOther.classList.toggle('hidden', trackSelect.value !== 'Other'); trackOther.required = trackSelect.value === 'Other'; if (trackSelect.value !== 'Other') trackOther.value = ''; });
+      function showError(text) { loading.classList.add('hidden'); invalid.textContent = text; invalid.classList.remove('hidden'); }
+      if (!token) { showError('This update link is missing its token. Please contact the conference committee.'); return; }
+      fetch('/api/paper-update/' + encodeURIComponent(token), { cache: 'no-store' })
+        .then(async response => { const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Unable to validate the link.'); return data; })
+        .then(data => {
+          loading.classList.add('hidden');
+          document.getElementById('registrationId').textContent = data.registrationId;
+          document.getElementById('participantName').textContent = data.participantName;
+          if (data.paperTitle) document.getElementById('paperTitle').value = data.paperTitle;
+          if (data.thematicTrack) { document.getElementById('thematicTrack').value = data.thematicTrack; trackSelect.dispatchEvent(new Event('change')); if (data.thematicTrack.startsWith('Other: ')) { trackOther.value = data.thematicTrack.slice(7); trackSelect.value = 'Other'; trackSelect.dispatchEvent(new Event('change')); } }
+          formArea.classList.remove('hidden');
+        }).catch(err => showError(err.message));
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        submitButton.disabled = true; submitButton.textContent = 'Submitting…';
+        message.className = 'hidden text-sm rounded-xl p-3';
+        try {
+          const response = await fetch('/api/paper-update/' + encodeURIComponent(token), { method: 'POST', body: new FormData(form), cache: 'no-store' });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || 'Submission failed.');
+          formArea.classList.add('hidden');
+          document.getElementById('successMessage').textContent = 'Your paper details were saved under registration ID ' + data.registrationId + '.';
+          document.getElementById('success').classList.remove('hidden');
+          history.replaceState(null, '', window.location.pathname);
+        } catch (err) {
+          message.textContent = err.message;
+          message.className = 'text-sm rounded-xl p-3 bg-rose-50 border border-rose-200 text-rose-800';
+          submitButton.disabled = false; submitButton.textContent = 'Submit Paper Details';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

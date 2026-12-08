@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>National Conference on Emerging Trends in Artificial Intelligence, Data Science and Intelligent Computing (NCET-AIDS 2026) | AMET University</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <!-- QRCode.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            amet: {
+              blue: '#0B2545',
+              navy: '#13315C',
+              teal: '#134074',
+              accent: '#EE6C4D',
+              gold: '#F4A261',
+              light: '#EEF4F8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amet-accent selection:text-white">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-amet-blue text-slate-200 text-xs sm:text-sm py-2 px-4 border-b border-white/10">
+    <div
+      class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left">
+      <div class="flex items-center gap-2">
+        <span
+          class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse mr-1.5"></span> Registration Open
+        </span>
+        <span>Conference Dates: <strong class="text-white">13 March 2027</strong></span>
+      </div>
+      <div class="flex items-center gap-4 text-xs">
+        <span class="hidden md:inline text-slate-400">Venue: Shri Janakiraman Auditorium, AMET University</span>
+        <button onclick="openAdminModal()"
+          class="text-amet-gold hover:text-white transition flex items-center gap-1 font-medium underline-offset-4 hover:underline">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i> Committee Login
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <header class="main-site-header sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="main-nav-shell max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="main-nav-row">
+        <!-- University & Industry Partner Branding -->
+        <a href="#" class="brand-lockup group" aria-label="AMET University home">
+          <img src="assets/logos/amet-logo.png" alt="AMET University Logo"
+            class="brand-logo object-contain group-hover:scale-105 transition-transform">
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-university">
+            <span class="brand-department">Department of CSE</span>
+            <span class="brand-name">AMET UNIVERSITY</span>
+            <span class="brand-location">Chennai – 603 112</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#tracks" class="nav-link">Conference<br class="nav-break">Themes</a>
+          <a href="#dates" class="nav-link">Important<br class="nav-break">Dates</a>
+          <a href="#committee" class="nav-link">Committee</a>
+          <a href="#fees" class="nav-link">Fee<br class="nav-break">Structure</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <!-- Desktop Action Button -->
+        <a href="#register" class="register-nav-button">
+          <i data-lucide="file-check" class="w-4 h-4 text-amet-gold shrink-0"></i>
+          <span>Register<br class="register-break"> Now</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" id="mobileMenuButton" class="mobile-menu-button" aria-expanded="false"
+          aria-controls="mobileNavigation" aria-label="Open navigation menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation -->
+      <nav id="mobileNavigation" class="mobile-navigation" aria-label="Mobile navigation">
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#tracks" class="mobile-nav-link">Conference Themes</a>
+        <a href="#dates" class="mobile-nav-link">Important Dates</a>
+        <a href="#committee" class="mobile-nav-link">Committee</a>
+        <a href="#fees" class="mobile-nav-link">Fee Structure</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+        <a href="#register" class="mobile-register-button">
+          <i data-lucide="file-check" class="w-4 h-4"></i>
+          Register Now
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section
+    class="relative overflow-hidden bg-gradient-to-b from-slate-900 via-amet-blue to-amet-navy text-white pt-16 pb-24 lg:pt-20 lg:pb-32">
+    <!-- Subtle Grid Background -->
+    <div
+      class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]">
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-white mb-6"><span class="w-2 h-2 rounded-full bg-amet-gold"></span><span class="text-amet-gold font-bold">Department of Computer Science and Engineering, AMET University</span></div>
+
+        <!-- Main Title -->
+        <h1
+          class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-tight sm:leading-tight mb-6">
+          National Conference on <br class="hidden sm:inline">
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 via-amet-gold to-amber-200">
+            Emerging Trends in Artificial Intelligence,
+          </span> <br>
+          Data Science and Intelligent Computing
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-slate-300 text-base sm:text-lg mb-8 leading-relaxed max-w-2xl mx-auto">
+          A national forum inviting original and unpublished research in Artificial Intelligence, Machine Learning, Generative AI, Data Science, Big Data Analytics, Intelligent Computing and related emerging technologies.
+        </p>
+
+        <!-- Conference Key Specs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto mb-10 text-left">
+          <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10">
+            <div class="p-2.5 rounded-xl bg-amet-gold/20 text-amet-gold">
+              <i data-lucide="calendar" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs text-slate-400 font-medium">Conference Dates</div>
+              <div class="font-semibold text-white text-base">13 March 2027</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10">
+            <div class="p-2.5 rounded-xl bg-emerald-500/20 text-emerald-400">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs text-slate-400 font-medium">Conference Venue</div>
+              <div class="font-semibold text-white text-base">Shri Janakiraman Auditorium</div>
+              <div class="text-xs text-slate-300">AMET University, Chennai</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="#register"
+            class="px-8 py-4 rounded-xl bg-amet-accent hover:bg-orange-600 text-white font-semibold shadow-lg shadow-amet-accent/30 transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+            <span>Proceed to Online Registration</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#dates"
+            class="px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold backdrop-blur-sm border border-white/15 transition-all flex items-center gap-2">
+            <i data-lucide="calendar-clock" class="w-4 h-4 text-slate-300"></i>
+            <span>Submission Deadlines</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Live Countdown Card -->
+      <div
+        class="mt-16 max-w-3xl mx-auto p-6 rounded-3xl bg-white/10 backdrop-blur-xl border border-white/15 shadow-2xl">
+        <div
+          class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-4 border-b border-white/10 text-center sm:text-left">
+          <div class="flex items-center gap-2.5 text-amet-gold font-medium text-sm">
+            <i data-lucide="clock" class="w-4 h-4 animate-spin" style="animation-duration: 6s;"></i>
+            <span>Countdown to Conference (13 March 2027)</span>
+          </div>
+          <span class="text-xs text-slate-300 bg-white/5 px-3 py-1 rounded-full border border-white/10">IST
+            Timezone</span>
+        </div>
+        <div class="grid grid-cols-4 gap-3 sm:gap-6 pt-5 text-center" id="countdownTimer">
+          <div class="p-3 sm:p-4 rounded-2xl bg-white/5 border border-white/10">
+            <div class="font-display text-2xl sm:text-4xl font-extrabold text-white" id="countDays">--</div>
+            <div class="text-[11px] sm:text-xs text-slate-400 uppercase tracking-wider font-semibold mt-1">Days</div>
+          </div>
+          <div class="p-3 sm:p-4 rounded-2xl bg-white/5 border border-white/10">
+            <div class="font-display text-2xl sm:text-4xl font-extrabold text-white" id="countHours">--</div>
+            <div class="text-[11px] sm:text-xs text-slate-400 uppercase tracking-wider font-semibold mt-1">Hours</div>
+          </div>
+          <div class="p-3 sm:p-4 rounded-2xl bg-white/5 border border-white/10">
+            <div class="font-display text-2xl sm:text-4xl font-extrabold text-white" id="countMinutes">--</div>
+            <div class="text-[11px] sm:text-xs text-slate-400 uppercase tracking-wider font-semibold mt-1">Mins</div>
+          </div>
+          <div class="p-3 sm:p-4 rounded-2xl bg-white/5 border border-white/10">
+            <div class="font-display text-2xl sm:text-4xl font-extrabold text-white text-amet-gold" id="countSeconds">--
+            </div>
+            <div class="text-[11px] sm:text-xs text-slate-400 uppercase tracking-wider font-semibold mt-1">Secs</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About University & Department Section -->
+  <section id="about" class="py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+      <!-- University & Department Overview -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-amet-accent uppercase">Institutional Legacy</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-amet-blue mt-1">About the University</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-4 leading-relaxed">
+            <strong>Academy of Maritime Education and Training (AMET)</strong> is the first Deemed to be University in
+            Maritime Education, recognized by the Ministry of Education, Govt. of India under de novo category. AMET is
+            a pioneering University with membership in the <strong>International Association of Maritime Universities
+              (IAMU), Japan</strong>.
+          </p>
+          <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+            AMET is ranked <strong>fifth among the Maritime Universities of the World</strong> in PIMET (Performance
+            Indicators in Maritime Education and Training) Ranking of the IAMU. AMET has been accredited with
+            <strong>“Grade A (II Cycle)”</strong> by NAAC, and the Directorate General of Shipping (DGS), Government of
+            India has awarded <strong>Grade A1 (Outstanding)</strong> through Comprehensive Inspection Programme (CIP)
+            for the past five consecutive years. AMET has so far produced more than 27,000 graduates who are occupying
+            indispensable positions across global shipping, technology, and enterprise sectors.
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-6">
+            <div class="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
+              <div class="font-display font-black text-xl text-amet-blue">Grade A</div>
+              <div class="text-[11px] text-slate-500 font-medium">NAAC Accredited</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
+              <div class="font-display font-black text-xl text-amet-blue">Rank #5</div>
+              <div class="text-[11px] text-slate-500 font-medium">World Maritime (PIMET)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
+              <div class="font-display font-black text-xl text-amet-blue">27,000+</div>
+              <div class="text-[11px] text-slate-500 font-medium">Global Alumni</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Vision -->
+          <div class="p-6 rounded-2xl bg-white border-l-4 border-l-amet-accent border border-slate-200 shadow-sm">
+            <div class="flex items-center gap-2 text-xs font-bold text-amet-accent uppercase tracking-wider mb-2">
+              <i data-lucide="eye" class="w-4 h-4"></i> University Vision
+            </div>
+            <p class="text-slate-700 text-xs sm:text-sm leading-relaxed italic">
+              “To sustain identity as a World Class Leader in Maritime Education and empower learners with wholesome
+              knowledge through progressive innovation in training, research and development which will render students
+              a unique learning experience and a transformation impact on the Global Society.”
+            </p>
+          </div>
+
+          <!-- Mission Highlights -->
+          <div
+            class="p-6 rounded-2xl bg-white border-l-4 border-l-amet-navy border border-slate-200 shadow-sm space-y-2">
+            <div class="flex items-center gap-2 text-xs font-bold text-amet-navy uppercase tracking-wider mb-1">
+              <i data-lucide="compass" class="w-4 h-4"></i> University Mission
+            </div>
+            <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+              <li class="flex items-start gap-2"><span>✦</span> <span>Impart value-based higher education and technical
+                  knowledge of outstanding quality.</span></li>
+              <li class="flex items-start gap-2"><span>✦</span> <span>Emerge as a Centre of Excellence in skill
+                  development in accordance with industrial trends.</span></li>
+              <li class="flex items-start gap-2"><span>✦</span> <span>Create world-class research capabilities on par
+                  with the finest in the world.</span></li>
+              <li class="flex items-start gap-2"><span>✦</span> <span>Make a positive difference to society through
+                  advanced technical education.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Department & Theme Details -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-8 border-t border-slate-200">
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold tracking-wider text-amet-accent uppercase mb-1">Academic Excellence</div>
+          <h3 class="font-display font-bold text-xl text-amet-blue mb-3">About Department of CSE</h3>
+          <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-3">
+            The Department of Computer Science and Engineering (CSE) at AMET University is committed to excellence in teaching, research, and innovation in Artificial Intelligence, Data Science, Cybersecurity and Software Engineering. The department promotes experiential learning, skill-based education, interdisciplinary collaboration, innovation, research and entrepreneurship.
+          </p>
+          <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
+            The department offers B.Tech CSE, B.Tech AIDS and CSE specialisations in AI/ML and Cyber Security, with a focus on industry requirements and emerging technologies.
+          </p>
+          <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-amet-navy">
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">B.E / B.Tech AIML</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">B.Tech AIDS</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">Cyber Security</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">Software Engineering</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-gradient-to-br from-amet-blue via-amet-navy to-amet-teal text-white shadow-md">
+          <div class="text-xs font-bold tracking-wider text-amet-gold uppercase mb-1">Conference Scope</div>
+          <h3 class="font-display font-bold text-xl text-white mb-3">Conference Theme & Sub-Focus</h3>
+          <p class="text-slate-200 text-xs sm:text-sm leading-relaxed mb-4">
+            The conference focuses on Artificial Intelligence, Machine Learning, Generative AI, Data Science, Big Data Analytics and Intelligent Computing. It also explores Cybersecurity, IoT, Cloud/Edge Computing, Computer Vision, NLP and Autonomous Systems. Special emphasis is given to Responsible AI, Emerging Technologies, Industry–Academia Collaboration, and AI-driven solutions for healthcare, education, maritime and sustainable development. It welcomes research across
+            emerging and established technological domains, including Computer Science, Commerce, and Management:
+          </p>
+          <div class="space-y-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-white/10 border border-white/15"><strong class="text-amet-gold">Special emphasis:</strong> Responsible AI, emerging technologies and Industry–Academia Collaboration.</div>
+            <div class="p-2.5 rounded-xl bg-white/10 border border-white/15"><strong class="text-amet-gold">Application domains:</strong> AI-driven solutions for healthcare, education, maritime and sustainable development.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Conference Themes Section (Exact to Brochure Page 4) -->
+  <section id="tracks" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-bold tracking-widest text-amet-accent uppercase">Call For Papers</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-amet-blue mt-2">Conference Themes</h2>
+        <div
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mt-3 border border-emerald-200">
+          <i data-lucide="book-check" class="w-4 h-4"></i>
+          <span>All accepted articles will be published in the conference proceedings with ISBN</span>
+        </div>
+        <p class="text-slate-600 text-xs sm:text-sm mt-3">
+          Original and unpublished research contributions are invited from researchers, academicians, industry
+          professionals, and students.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-4"><i data-lucide="brain-circuit" class="w-6 h-6"></i></div>
+          <div class="text-xs font-semibold text-blue-600 uppercase tracking-wider mb-1">Theme 1</div>
+          <h3 class="font-display text-lg font-bold text-slate-900 mb-3">Artificial Intelligence &amp; Intelligent Computing</h3>
+          <ul class="text-slate-600 text-sm space-y-2 leading-relaxed"><li>• Artificial Intelligence and Machine Learning</li><li>• Generative AI and Responsible AI</li><li>• Computer Vision and Natural Language Processing (NLP)</li><li>• Intelligent Computing and Autonomous Systems</li></ul>
+        </article>
+        <article class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4"><i data-lucide="network" class="w-6 h-6"></i></div>
+          <div class="text-xs font-semibold text-emerald-600 uppercase tracking-wider mb-1">Theme 2</div>
+          <h3 class="font-display text-lg font-bold text-slate-900 mb-3">Data Science &amp; Emerging Technologies</h3>
+          <ul class="text-slate-600 text-sm space-y-2 leading-relaxed"><li>• Data Science and Big Data Analytics</li><li>• Cybersecurity and Internet of Things (IoT)</li><li>• Cloud and Edge Computing</li><li>• Industry–Academia Collaboration and AI-driven applications in healthcare, education, maritime and sustainable development</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Important Dates Timeline Section (Exact to Brochure Page 5) -->
+  <section id="dates" class="py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-bold tracking-widest text-amet-accent uppercase">Schedule & Milestones</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-amet-blue mt-2">Important Dates</h2>
+
+      </div>
+
+      <div class="relative">
+        <!-- Center line on desktop -->
+        <div class="hidden md:block absolute left-1/2 -ml-0.5 w-0.5 h-full bg-slate-200"></div>
+
+        <div class="space-y-8">
+          <!-- Milestone 1 -->
+          <div class="relative flex flex-col md:flex-row items-center">
+            <div
+              class="w-full md:w-1/2 md:pr-10 order-2 md:order-1 text-slate-500 text-xs sm:text-sm text-left md:text-right">
+              Online submission portal opens for paper submissions.
+            </div>
+            <div
+              class="hidden md:flex absolute left-1/2 -ml-4 w-8 h-8 rounded-full bg-rose-600 text-white items-center justify-center font-bold text-xs shadow-md order-none">
+              1
+            </div>
+            <div class="flex items-center justify-start w-full md:w-1/2 md:pl-10 order-1 md:order-2">
+              <div
+                class="p-5 rounded-2xl bg-white border-2 border-rose-200 shadow-sm hover:shadow-md transition w-full md:max-w-md">
+                <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-rose-100 text-rose-700 mb-2">Key
+                  Deadline</span>
+                <h4 class="font-bold text-slate-900 text-base sm:text-lg">Submission Portal Opening</h4>
+                <div class="text-sm font-semibold text-rose-600 mt-1 flex items-center gap-1">
+                  <i data-lucide="calendar" class="w-4 h-4"></i> 20th September 2026
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Milestone 2 -->
+          <div class="relative flex flex-col md:flex-row items-center">
+            <div class="flex items-center justify-start md:justify-end w-full md:w-1/2 md:pr-10">
+              <div
+                class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition w-full md:max-w-md text-left md:text-right">
+                <span
+                  class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-purple-100 text-purple-700 mb-2">Full
+                  Paper</span>
+                <h4 class="font-bold text-slate-900 text-base sm:text-lg">Last Date for Submission of Full Paper</h4>
+                <div class="text-sm font-semibold text-amet-accent mt-1 flex items-center md:justify-end gap-1">
+                  <i data-lucide="calendar" class="w-4 h-4"></i> 28th February 2027
+                </div>
+              </div>
+            </div>
+            <div
+              class="hidden md:flex absolute left-1/2 -ml-4 w-8 h-8 rounded-full bg-amet-teal text-white items-center justify-center font-bold text-xs shadow-md">
+              2
+            </div>
+            <div class="w-full md:w-1/2 md:pl-10 mt-2 md:mt-0 text-slate-500 text-xs sm:text-sm">
+              Last date to submit the full paper in MS Word format as per the IEEE template.
+            </div>
+          </div>
+
+          <!-- Milestone 3 -->
+          <div class="relative flex flex-col md:flex-row items-center">
+            <div
+              class="w-full md:w-1/2 md:pr-10 order-2 md:order-1 text-slate-500 text-xs sm:text-sm text-left md:text-right">
+              Notification of peer-reviewed paper acceptance communicated via registered email.
+            </div>
+            <div
+              class="hidden md:flex absolute left-1/2 -ml-4 w-8 h-8 rounded-full bg-amber-600 text-white items-center justify-center font-bold text-xs shadow-md order-none">
+              3
+            </div>
+            <div class="flex items-center justify-start w-full md:w-1/2 md:pl-10 order-1 md:order-2">
+              <div
+                class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition w-full md:max-w-md">
+                <span
+                  class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-amber-100 text-amber-800 mb-2">Notification</span>
+                <h4 class="font-bold text-slate-900 text-base sm:text-lg">Notification of Acceptance</h4>
+                <div class="text-sm font-semibold text-amber-700 mt-1 flex items-center gap-1">
+                  <i data-lucide="calendar" class="w-4 h-4"></i> 2nd March 2027
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Milestone 4 -->
+          <div class="relative flex flex-col md:flex-row items-center">
+            <div class="flex items-center justify-start md:justify-end w-full md:w-1/2 md:pr-10">
+              <div
+                class="p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 shadow-md transition w-full md:max-w-md text-left md:text-right">
+                <span
+                  class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 mb-2">Conference
+                  Days</span>
+                <h4 class="font-bold text-slate-900 text-base sm:text-lg">Date of Conference</h4>
+                <div class="text-sm font-bold text-emerald-700 mt-1 flex items-center md:justify-end gap-1">
+                  <i data-lucide="calendar-check-2" class="w-4 h-4"></i> 13th March 2027
+                </div>
+                <div class="text-[11px] text-slate-600 mt-1">Shri Janakiraman Auditorium, AMET University</div>
+              </div>
+            </div>
+            <div
+              class="hidden md:flex absolute left-1/2 -ml-4 w-8 h-8 rounded-full bg-emerald-600 text-white items-center justify-center font-bold text-xs shadow-md">
+              4
+            </div>
+            <div class="w-full md:w-1/2 md:pl-10 mt-2 md:mt-0 text-slate-500 text-xs sm:text-sm">
+              Inaugural address, Keynote talks, Paper presentations, and Valedictory session.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Organizing Committee Section -->
+  <section id="committee" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="text-center max-w-2xl mx-auto"><span class="text-xs font-bold tracking-widest text-amet-accent uppercase">Leadership &amp; Organization</span><h2 class="font-display text-3xl sm:text-4xl font-bold text-amet-blue mt-1">Organizing Committee</h2></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200"><h3 class="font-bold text-amet-accent uppercase text-sm mb-4">Chief Patrons</h3><div class="space-y-3 text-sm"><p><strong>Dr. J. Ramachandran</strong><br><span class="text-slate-500">Chancellor, AMET</span></p><p><strong>Dr. Rajesh Ramachandren</strong><br><span class="text-slate-500">President, AMET</span></p><p><strong>Mrs. Susheela Ramachandran</strong><br><span class="text-slate-500">Managing Trustee, AMET</span></p><p><strong>Col. Dr. G. Thiruvasagam</strong><br><span class="text-slate-500">Provost, AMET</span></p></div></div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200"><h3 class="font-bold text-amet-navy uppercase text-sm mb-4">Patron</h3><p><strong>Prof. Dr. V. Rajendran</strong><br><span class="text-slate-500">Vice Chancellor, AMET</span></p></div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200"><h3 class="font-bold text-amet-navy uppercase text-sm mb-4">Steering Committee</h3><div class="space-y-3 text-sm"><p><strong>Dr. Deepa Rajesh</strong><br><span class="text-slate-500">Vice President (Academics), AMET</span></p><p><strong>Dr. V. Sangeetha Albin</strong><br><span class="text-slate-500">Registrar, AMET</span></p><p><strong>Dr. T. Sasilatha</strong><br><span class="text-slate-500">Principal – General Programmes, AMET</span></p><p><strong>Dr. M. Muthezhilan</strong><br><span class="text-slate-500">Dean R&amp;D, AMET</span></p></div></div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200"><h3 class="font-bold text-amet-navy uppercase text-sm mb-4">Conference Conveners</h3><div class="space-y-3 text-sm"><p><strong>Dr. C. N. Ravi</strong><br><span class="text-slate-500">Convener · Professor and HOD, Department of CSE, AMET</span></p><p><strong>Mr. Karthick P.</strong><br><span class="text-slate-500">Co-convener · Assistant Professor, Department of CSE, AMET</span></p></div></div>
+      </div>
+      <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200"><h3 class="font-bold text-amet-navy uppercase text-sm mb-4">Organizing Committee</h3><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm"><p><strong>Mr. S. Muthuvel</strong><br><span class="text-slate-500">Assistant Professor</span></p><p><strong>Mr. M. Rameshkumar</strong><br><span class="text-slate-500">Assistant Professor</span></p><p><strong>Mrs. M. Muthu Akila</strong><br><span class="text-slate-500">Assistant Professor</span></p><p><strong>Mrs. S. Priya</strong><br><span class="text-slate-500">Assistant Professor</span></p></div></div>
+      <p class="text-center text-sm text-slate-600">For further details: <a class="text-amet-accent font-semibold" href="mailto:hodcse@ametuniv.ac.in">hodcse@ametuniv.ac.in</a></p>
+    </div>
+  </section>
+
+  <!-- Registration Fee Structure Card -->
+  <section id="fees" class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <span class="text-xs font-bold tracking-widest text-amet-accent uppercase">Tariff & Participation</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-amet-blue mt-1">Conference Registration Fee</h2>
+        <p class="text-slate-500 text-xs sm:text-sm mt-1">Uniform registration fee for all participants. Organized by the Department of Computer Science and Engineering, AMET University.</p>
+      </div>
+
+      <!-- Unified Flat ₹500 Card -->
+      <div
+        class="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-slate-900 via-amet-blue to-amet-navy text-white shadow-2xl relative overflow-hidden border border-white/10">
+        <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-amet-accent/20 rounded-full blur-3xl"></div>
+
+        <div
+          class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+          <div class="space-y-3">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
+              <i data-lucide="badge-check" class="w-4 h-4"></i> Uniform Fee Structure — No Differentiation
+            </div>
+            <h3 class="font-display text-3xl sm:text-4xl font-extrabold text-white">
+              ₹500 <span class="text-sm sm:text-base font-normal text-slate-300">/ All Categories</span>
+            </h3>
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-lg">
+              The registration fee is strictly <strong>Rs. 500 for everyone</strong> with no category differentiation.
+              Same nominal fee applies for <strong>Students, Research Scholars, Faculty / Academicians, and Industry
+                Professionals</strong>.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 text-[11px] text-slate-300 font-medium">
+              <div class="p-2 rounded-xl bg-white/5 border border-white/10 text-center">✓ Conference Kit</div>
+              <div class="p-2 rounded-xl bg-white/5 border border-white/10 text-center">✓ Technical Sessions</div>
+              <div class="p-2 rounded-xl bg-white/5 border border-white/10 text-center">✓ Refreshments</div>
+              <div class="p-2 rounded-xl bg-white/5 border border-white/10 text-center">✓ Official Certificate</div>
+            </div>
+          </div>
+
+          <div class="flex-shrink-0 text-center w-full sm:w-auto">
+            <div class="p-6 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md">
+              <div class="text-[11px] text-slate-400 uppercase tracking-wider font-bold mb-1">Registration Fee</div>
+              <div class="font-display font-black text-5xl text-amet-gold">₹500</div>
+              <div class="text-xs text-emerald-300 font-semibold mt-1">Flat Rate For All</div>
+            </div>
+            <a href="#register"
+              class="mt-4 block w-full py-3.5 px-6 rounded-xl bg-amet-accent hover:bg-orange-600 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-amet-accent/30 transition transform hover:-translate-y-0.5">
+              Proceed to Register (₹500)
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONLINE REGISTRATION PORTAL (Core Feature) -->
+  <section id="register" class="py-20 bg-gradient-to-b from-slate-100 to-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <!-- Card Container -->
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+
+        <!-- Form Header with AMET Branding -->
+        <div class="bg-gradient-to-r from-amet-blue via-amet-navy to-amet-teal text-white p-6 sm:p-8 relative">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold tracking-widest text-amet-gold uppercase">Official Registration Portal</div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">Online Registration Form</h2>
+              <p class="text-slate-300 text-xs sm:text-sm mt-1">National Conference on Artificial Intelligence and the Future of Enterprise</p>
+            </div>
+            <div
+              class="hidden sm:block text-right text-xs text-slate-300 bg-white/10 px-4 py-2 rounded-xl border border-white/10">
+              <div>Organized by <strong>Department of CSE</strong></div>
+              <div>AMET University, Chennai</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step Indicator -->
+        <div
+          class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center justify-between text-xs sm:text-sm font-semibold">
+          <div class="flex items-center gap-2 text-amet-blue">
+            <span class="w-6 h-6 rounded-full bg-amet-blue text-white flex items-center justify-center text-xs">A</span>
+            <span class="hidden sm:inline">Participant Details</span>
+          </div>
+          <div class="h-0.5 w-12 bg-slate-200"></div>
+          <div class="flex items-center gap-2 text-amet-blue">
+            <span class="w-6 h-6 rounded-full bg-amet-blue text-white flex items-center justify-center text-xs">B</span>
+            <span class="hidden sm:inline">Paper / Abstract</span>
+          </div>
+          <div class="h-0.5 w-12 bg-slate-200"></div>
+          <div class="flex items-center gap-2 text-amet-blue">
+            <span class="w-6 h-6 rounded-full bg-amet-blue text-white flex items-center justify-center text-xs">C</span>
+            <span class="hidden sm:inline">Registration & Payment</span>
+          </div>
+        </div>
+
+        <!-- Form Element -->
+        <form id="conferenceRegistrationForm" class="p-6 sm:p-10 space-y-10" novalidate>
+
+          <!-- SECTION A - PARTICIPANT DETAILS -->
+          <div class="space-y-6">
+            <div class="flex items-center gap-3 pb-3 border-b border-slate-200">
+              <span class="px-2.5 py-1 rounded-lg bg-amet-blue text-white text-xs font-bold">SECTION A</span>
+              <h3 class="font-display font-bold text-xl text-amet-blue">Participant Details</h3>
+            </div>
+
+            <!-- Field 1: Name -->
+            <div>
+              <label for="participantName" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                1. Name of the Participant <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="participantName" name="participantName" required
+                placeholder="e.g. Dr. A. Sharma / John Doe"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amet-navy focus:ring-2 focus:ring-amet-navy/20 outline-none transition text-sm">
+            </div>
+
+            <!-- Field 2: Designation / Category -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                2. Designation / Category <span class="text-rose-500">*</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <label
+                  class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-amet-navy/50 cursor-pointer transition bg-slate-50/50">
+                  <input type="radio" name="designation" value="Student" required
+                    class="text-amet-navy focus:ring-amet-navy">
+                  <span class="text-sm font-medium text-slate-700">Student</span>
+                </label>
+                <label
+                  class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-amet-navy/50 cursor-pointer transition bg-slate-50/50">
+                  <input type="radio" name="designation" value="Research Scholar"
+                    class="text-amet-navy focus:ring-amet-navy">
+                  <span class="text-sm font-medium text-slate-700">Research Scholar</span>
+                </label>
+                <label
+                  class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-amet-navy/50 cursor-pointer transition bg-slate-50/50">
+                  <input type="radio" name="designation" value="Faculty / Academician"
+                    class="text-amet-navy focus:ring-amet-navy">
+                  <span class="text-sm font-medium text-slate-700">Faculty / Academician</span>
+                </label>
+                <label
+                  class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-amet-navy/50 cursor-pointer transition bg-slate-50/50">
+                  <input type="radio" name="designation" value="Industry Professional"
+                    class="text-amet-navy focus:ring-amet-navy">
+                  <span class="text-sm font-medium text-slate-700">Industry Professional</span>
+                </label>
+                <label
+                  class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-amet-navy/50 cursor-pointer transition bg-slate-50/50">
+                  <input type="radio" name="designation" value="Other" id="designationOtherRadio"
+                    class="text-amet-navy focus:ring-amet-navy">
+                  <span class="text-sm font-medium text-slate-700">Other</span>
+                </label>
+              </div>
+              <div id="designationOtherContainer" class="hidden mt-3">
+                <input type="text" id="designationOther" name="designationOther"
+                  placeholder="Please specify your designation"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-amet-navy focus:ring-2 focus:ring-amet-navy/20 outline-none text-sm">
+              </div>
+            </div>
+
+            <!-- Field 3: Department / Class -->
+            <div>
+              <label for="department" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                3. Department / Class <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="department" name="department" required maxlength="150" placeholder="Enter your department / class" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amet-navy focus:ring-2 focus:ring-amet-navy/20 outline-none transition text-sm">
+            </div>
+
+            <!-- Field 4: Institution / Organization -->
+            <div>
+              <label for="institution" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                4. Institution / Organization <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="institution" name="institution" required maxlength="180" placeholder="Enter your institution / organization name" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amet-navy focus:ring-2 focus:ring-amet-navy/20 outline-none transition text-sm">
+            </div>
+
+            <!-- Field 5 & 6: Email and Mobile -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="email" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                  5. Email ID <span class="text-rose-500">*</span>
+                </label>
+                <input type="email" id="email" name="email" required placeholder="name@domain.com"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amet-navy focus:ring-2 focus:ring-amet-navy/20 outline-none transition text-sm">
+              </div>
+              <div>
+                <label for="mobile" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                  6. Mobile Number <span class="text-rose-500">*</span>
+                </label>
+                <input type="tel" id="mobile" name="mobile" required placeholder="10-digit mobile number"
+                  pattern="[0-9]{10}"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amet-navy focus:ring-2 focus:ring-amet-navy/20 outline-none transition text-sm">
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION B - PAPER / ABSTRACT DETAILS -->
+          <div class="space-y-6 pt-6 border-t border-slate-200">
+            <div class="flex items-center gap-3 pb-3 border-b border-slate-200">
+              <span class="px-2.5 py-1 rounded-lg bg-amet-navy text-white text-xs font-bold">SECTION B</span>
+              <h3 class="font-display font-bold text-xl text-amet-blue">Paper / Abstract Details</h3>
+            </div>
+
+            <!-- Field 7: Are you presenting a paper? -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">
+                7. Are you presenting a paper? <span class="text-rose-500">*</span>
+              </label>
+              <div class="grid grid-cols-2 gap-4 max-w-md">
+                <label
+                  class="paper-presenting-toggle flex items-center justify-center gap-3 p-4 rounded-2xl border-2 border-slate-200 hover:border-amet-navy cursor-pointer transition text-center">
+                  <input type="radio" name="isPresentingPaper" value="Yes" class="sr-only">
+                  <i data-lucide="check-circle" class="w-5 h-5 text-slate-400 icon-check"></i>
+                  <span class="font-bold text-slate-800 text-sm">Yes (Presenting Paper)</span>
+                </label>
+                <label
+                  class="paper-presenting-toggle flex items-center justify-center gap-3 p-4 rounded-2xl border-2 border-slate-200 hover:border-amet-navy cursor-pointer transition text-center active-paper-toggle border-amet-navy bg-amet-navy/5">
+                  <input type="radio" name="isPresentingPaper" value="No" checked class="sr-only">
+                  <i data-lucide="x-circle" class="w-5 h-5 text-amet-navy icon-check"></i>
+                  <span class="font-bold text-slate-800 text-sm">No (Attendee Only)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Conditional Fields (Fields 8-12) Shown only if "Yes" is selected -->
+            <div id="paperDetailsContainer"
+              class="hidden space-y-6 p-6 rounded-2xl bg-blue-50/50 border border-blue-100 transition-all">
+              <div class="flex items-center gap-2 text-xs font-bold text-blue-800 uppercase tracking-wider">
+                <i data-lucide="info" class="w-4 h-4"></i>
+                <span>Fields 8–12: Required for Paper Presenters</span>
+              </div>
+
+              <!-- Field 8: Title of the Paper / Abstract -->
+              <div>
+                <label for="paperTitle" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                  8. Title of the Paper / Abstract <span class="text-rose-500">*</span>
+                </label>
+                <textarea id="paperTitle" name="paperTitle" rows="3"
+                  placeholder="Enter complete title of your research paper or abstract..."
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amet-navy focus:ring-2 focus:ring-amet-navy/20 outline-none transition text-sm"></textarea>
+              </div>
+
+              <!-- Field 9: Thematic Track -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                  9. Thematic Track <span class="text-rose-500">*</span>
+                </label>
+                <div class="space-y-2.5">
+                  <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white hover:border-amet-navy/50 cursor-pointer transition"><input type="radio" name="thematicTrack" value="Artificial Intelligence & Intelligent Computing" required class="text-amet-navy focus:ring-amet-navy"><span class="text-sm font-medium text-slate-700">Artificial Intelligence &amp; Intelligent Computing</span></label>
+                  <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white hover:border-amet-navy/50 cursor-pointer transition"><input type="radio" name="thematicTrack" value="Data Science & Emerging Technologies" class="text-amet-navy focus:ring-amet-navy"><span class="text-sm font-medium text-slate-700">Data Science &amp; Emerging Technologies</span></label>
+                </div>
+              </div>
+
+              <!-- Abstract Submission Guidelines -->
+              <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
+                <div class="flex items-start gap-3">
+                  <div
+                    class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="file-text" class="w-5 h-5"></i>
+                  </div>
+                  <div class="flex-1">
+                    <h4 class="font-bold text-amber-950 text-base">
+                      Important: Abstract Submission Guidelines
+                    </h4>
+                    <p class="text-xs text-amber-800 mt-1 leading-relaxed">
+                      Please read the following guidelines carefully before uploading your abstract.
+                    </p>
+
+                    <div class="mt-4 space-y-3 text-sm text-slate-700 leading-relaxed">
+                      <div>
+                        <h5 class="font-bold text-slate-900">Call for Papers</h5>
+                        <p class="mt-1">Original and unpublished research contributions are invited from researchers, academicians, industry professionals, faculty members, and students on topics aligned with the conference theme and scope.</p>
+                      </div>
+                      <div>
+                        <p>Submissions may address theoretical advancements, innovative methodologies, practical applications, and emerging challenges across relevant technological domains.</p>
+                      </div>
+                      <div class="p-3 rounded-xl bg-white/70 border border-amber-200">
+                        <p class="font-semibold text-amber-900">Accepted articles will be published in the conference proceedings with ISBN.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Field 10: Upload Abstract -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                  10. Upload Abstract <span class="text-rose-500">*</span>
+                  <span class="text-[11px] font-normal text-slate-500 normal-case block sm:inline sm:ml-2">Accepted
+                    formats: PDF / DOC / DOCX (Max 15MB)</span>
+                </label>
+                <div
+                  class="relative border-2 border-dashed border-blue-300 rounded-2xl p-6 text-center hover:bg-blue-100/30 transition bg-white"
+                  id="abstractDropzone">
+                  <input type="file" id="abstractFile" name="abstractFile" accept=".pdf,.doc,.docx"
+                    class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                  <div id="abstractPlaceholder">
+                    <div
+                      class="w-12 h-12 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center mx-auto mb-3">
+                      <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                    </div>
+                    <div class="text-sm font-bold text-slate-700">Click to upload or drag and drop abstract file</div>
+                    <div class="text-xs text-slate-400 mt-1">PDF, DOC, DOCX up to 15 MB</div>
+                  </div>
+                  <div id="abstractSelectedFile"
+                    class="hidden flex items-center justify-between p-3 rounded-xl bg-blue-50 border border-blue-200 text-left">
+                    <div class="flex items-center gap-3 truncate">
+                      <i data-lucide="file-text" class="w-5 h-5 text-blue-600 flex-shrink-0"></i>
+                      <div class="truncate">
+                        <div class="text-xs font-bold text-slate-800 truncate" id="abstractFileName">filename.pdf</div>
+                        <div class="text-[10px] text-slate-500" id="abstractFileSize">0 KB</div>
+                      </div>
+                    </div>
+                    <button type="button" onclick="clearAbstractFile(event)"
+                      class="text-xs font-semibold text-rose-500 hover:text-rose-700 px-2 py-1">Remove</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Field 11 & 12: Number of Authors and Co-Authors -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="numAuthors" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                    11. Number of Authors <span class="text-rose-500">*</span>
+                  </label>
+                  <input type="number" id="numAuthors" name="numAuthors" min="1" max="10" value="1"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amet-navy focus:ring-2 focus:ring-amet-navy/20 outline-none text-sm bg-white">
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="coAuthors" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                    12. Names of Co-authors, if any
+                  </label>
+                  <input type="text" id="coAuthors" name="coAuthors"
+                    placeholder="e.g. Co-Author 1 (AMET), Co-Author 2 (Anna Univ)"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amet-navy focus:ring-2 focus:ring-amet-navy/20 outline-none text-sm bg-white">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION C - REGISTRATION DETAILS -->
+          <div class="space-y-6 pt-6 border-t border-slate-200">
+            <div class="flex items-center gap-3 pb-3 border-b border-slate-200">
+              <span class="px-2.5 py-1 rounded-lg bg-amet-teal text-white text-xs font-bold">SECTION C</span>
+              <h3 class="font-display font-bold text-xl text-amet-blue">Registration Details & Payment</h3>
+            </div>
+
+            <!-- Field 13: Registration Category -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                  13. Registration Category <span class="text-rose-500">*</span>
+                </label>
+                <span
+                  class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                  ₹500 for all participants
+                </span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <label
+                  class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-amet-navy/50 cursor-pointer transition bg-slate-50/50">
+                  <input type="radio" name="registrationCategory" value="Student" data-fee="500" required
+                    class="text-amet-navy focus:ring-amet-navy">
+                  <div class="text-sm font-medium text-slate-700">
+                    <div>Student</div>
+                    <div class="text-xs text-slate-400">₹500</div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-amet-navy/50 cursor-pointer transition bg-slate-50/50">
+                  <input type="radio" name="registrationCategory" value="Research Scholar" data-fee="500"
+                    class="text-amet-navy focus:ring-amet-navy">
+                  <div class="text-sm font-medium text-slate-700">
+                    <div>Research Scholar</div>
+                    <div class="text-xs text-slate-400">₹500</div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-amet-navy/50 cursor-pointer transition bg-slate-50/50">
+                  <input type="radio" name="registrationCategory" value="Faculty / Academician" checked data-fee="500"
+                    class="text-amet-navy focus:ring-amet-navy">
+                  <div class="text-sm font-medium text-slate-700">
+                    <div>Faculty / Academician</div>
+                    <div class="text-xs text-slate-400">₹500</div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-amet-navy/50 cursor-pointer transition bg-slate-50/50">
+                  <input type="radio" name="registrationCategory" value="Industry Professional" data-fee="500"
+                    class="text-amet-navy focus:ring-amet-navy">
+                  <div class="text-sm font-medium text-slate-700">
+                    <div>Industry Professional</div>
+                    <div class="text-xs text-slate-400">₹500</div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-amet-navy/50 cursor-pointer transition bg-slate-50/50">
+                  <input type="radio" name="registrationCategory" value="Industry Delegate" data-fee="500"
+                    class="text-amet-navy focus:ring-amet-navy">
+                  <div class="text-sm font-medium text-slate-700">
+                    <div>Industry Delegate</div>
+                    <div class="text-xs text-slate-400">₹500</div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-amet-navy/50 cursor-pointer transition bg-slate-50/50">
+                  <input type="radio" name="registrationCategory" value="Other" data-fee="500"
+                    id="regCategoryOtherRadio" class="text-amet-navy focus:ring-amet-navy">
+                  <div class="text-sm font-medium text-slate-700">
+                    <div>Other</div>
+                    <div class="text-xs text-slate-400">₹500</div>
+                  </div>
+                </label>
+              </div>
+              <div id="regCategoryOtherContainer" class="hidden mt-3">
+                <input type="text" id="registrationCategoryOther" name="registrationCategoryOther"
+                  placeholder="Please specify your category"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-amet-navy focus:ring-2 focus:ring-amet-navy/20 outline-none text-sm">
+              </div>
+            </div>
+
+            <!-- Field 14: Registration Fee (Uniform Rs. 500 for All) -->
+            <div
+              class="p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-amet-navy text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
+                  14. Registration Fee
+                </label>
+                <div class="text-xs text-slate-400">Uniform flat fee for all participants (No differentiation)</div>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span class="text-xs text-slate-300 font-medium">Payable Amount:</span>
+                <span class="font-display font-black text-3xl sm:text-4xl text-amet-gold"
+                  id="calculatedFeeDisplay">₹500</span>
+                <input type="hidden" id="registrationFee" name="registrationFee" value="500">
+              </div>
+            </div>
+
+            <!-- AMET University Official Bank Details Box (Union Bank of India) -->
+            <div class="p-6 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+              <div class="flex flex-col gap-4">
+                <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm">
+                  <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-semibold">
+                    Please transfer the ₹500 registration fee to the official AMET University bank account below.
+                    <span class="block text-xs font-normal mt-1">You may use NEFT / IMPS / RTGS, your banking app, or the bank-transfer feature in Google Pay, PhonePe, Paytm, or another supported payment app (where available). Make sure the money is transferred to the account details shown here, not to a personal UPI ID.</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-700">
+                    <div class="p-2.5 rounded-xl bg-white/90 border border-emerald-100 shadow-2xs"><span class="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Payee Name</span><strong class="text-slate-900 font-bold">AMET UNIVERSITY</strong></div>
+                    <div class="p-2.5 rounded-xl bg-white/90 border border-emerald-100 shadow-2xs"><span class="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Bank Name</span><strong class="text-slate-900 font-bold">UNION BANK OF INDIA</strong></div>
+                    <div class="p-2.5 rounded-xl bg-white/90 border border-emerald-100 shadow-2xs"><span class="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Account Number</span><strong class="text-slate-900 font-mono font-bold tracking-wider select-all text-sm">510101004153171</strong></div>
+                    <div class="p-2.5 rounded-xl bg-white/90 border border-emerald-100 shadow-2xs"><span class="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">IFSC Code</span><strong class="text-slate-900 font-mono font-bold tracking-wider select-all text-sm">UBIN0911356</strong></div>
+                    <div class="p-2.5 rounded-xl bg-white/90 border border-emerald-100 shadow-2xs"><span class="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Branch</span><strong class="text-slate-900 font-bold">SHOLLINGNALLUR</strong></div>
+                    <div class="p-2.5 rounded-xl bg-white/90 border border-emerald-100 shadow-2xs"><span class="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Account Type</span><strong class="text-slate-900 font-bold">CURRENT ACCOUNT</strong></div>
+                  </div>
+                  <div class="text-xs text-slate-600 bg-emerald-100/50 p-3 rounded-lg border border-emerald-200/50">After making the bank transfer, enter the transaction / UTR reference number below and upload the payment screenshot or bank receipt.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Field 15: Payment Mode -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                15. Payment Mode <span class="text-rose-500">*</span>
+              </label>
+              <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="landmark" class="w-5 h-5 text-emerald-700"></i>
+                  <div>
+                    <div class="text-sm font-bold text-emerald-900">Bank Transfer</div>
+                    <div class="text-xs text-emerald-700 mt-1">NEFT / IMPS / RTGS to the official AMET University
+                      account</div>
+                  </div>
+                </div>
+              </div>
+              <input type="hidden" name="paymentMode" value="Bank Transfer">
+            </div>
+
+            <!-- Field 16: Transaction / Reference Number -->
+            <div>
+              <label for="transactionNumber"
+                class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                16. Transaction / UTR Reference Number <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="transactionNumber" name="transactionNumber" required
+                placeholder="Enter the bank transaction / UTR reference number"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amet-navy focus:ring-2 focus:ring-amet-navy/20 outline-none transition text-sm font-mono uppercase">
+            </div>
+
+            <!-- Field 17: Upload Payment Proof -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                17. Upload Payment Proof <span class="text-rose-500">*</span>
+                <span class="text-[11px] font-normal text-slate-500 normal-case block sm:inline sm:ml-2">Screenshot or
+                  bank receipt (JPG, PNG, WEBP, PDF up to 15MB)</span>
+              </label>
+              <div
+                class="relative border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center hover:bg-slate-50 transition"
+                id="paymentDropzone">
+                <input type="file" id="paymentProof" name="paymentProof" required accept=".jpg,.jpeg,.png,.pdf,.webp"
+                  class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                <div id="paymentPlaceholder">
+                  <div
+                    class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="receipt" class="w-6 h-6"></i>
+                  </div>
+                  <div class="text-sm font-bold text-slate-700">Click to upload payment proof or receipt screenshot
+                  </div>
+                  <div class="text-xs text-slate-400 mt-1">Image (JPG, PNG) or PDF up to 10MB</div>
+                </div>
+                <div id="paymentSelectedFile"
+                  class="hidden flex items-center justify-between p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-left">
+                  <div class="flex items-center gap-3 truncate">
+                    <i data-lucide="check" class="w-5 h-5 text-emerald-600 flex-shrink-0"></i>
+                    <div class="truncate">
+                      <div class="text-xs font-bold text-slate-800 truncate" id="paymentFileName">receipt.png</div>
+                      <div class="text-[10px] text-slate-500" id="paymentFileSize">0 KB</div>
+                    </div>
+                  </div>
+                  <button type="button" onclick="clearPaymentFile(event)"
+                    class="text-xs font-semibold text-rose-500 hover:text-rose-700 px-2 py-1">Remove</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-6 border-t border-slate-200">
+            <button type="submit" id="submitBtn"
+              class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amet-blue via-amet-navy to-amet-teal hover:opacity-95 text-white font-display font-bold text-lg shadow-xl shadow-amet-navy/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed">
+              <i data-lucide="send" class="w-5 h-5 text-amet-gold"></i>
+              <span id="submitBtnText">Submit Conference Registration</span>
+            </button>
+            <p class="text-center text-xs text-slate-400 mt-3">
+              By submitting, you certify that the details provided are accurate and the payment reference is genuine.
+            </p>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUCCESS CONFIRMATION MODAL & DOWNLOADABLE RECEIPT -->
+  <div id="successModal"
+    class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div
+      class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full border border-slate-200 overflow-hidden my-8 animate-in fade-in zoom-in duration-300">
+
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-700 text-white p-6 text-center relative">
+        <div class="flex items-center justify-center gap-4 mb-3">
+          <div class="bg-white p-1.5 rounded-xl shadow-sm">
+            <img src="assets/logos/amet-logo.png" alt="AMET University Logo" class="h-10 w-auto object-contain">
+          </div>
+          <span class="text-white/60 font-bold text-lg">✕</span>
+          <div class="bg-white p-1.5 rounded-xl shadow-sm">
+          </div>
+        </div>
+        <h3 class="font-display font-bold text-2xl">Registration Confirmed!</h3>
+        <div class="text-xs text-emerald-100 mt-1">AMET University • Department of Computer Science and Engineering
+        </div>
+      </div>
+
+      <!-- Printable Conference Pass / Receipt -->
+      <div class="p-6 sm:p-8 space-y-6" id="receiptContent">
+
+        <!-- Exact Official Confirmation Message as requested in Document -->
+        <div
+          class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-sm leading-relaxed font-medium">
+          “Thank you for registering for the National Conference on Emerging Trends in Artificial Intelligence, Data Science and Intelligent Computing (NCET-AIDS 2026).
+          Your registration details and submitted documents have been received successfully. Further communication will
+          be sent to your registered email ID.”
+        </div>
+
+        <!-- Receipt Card -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-slate-800 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <div>
+              <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Registration Reference
+                ID</span>
+              <div class="font-mono font-bold text-xl text-amet-blue" id="resRegId">AMET-NCET-AIDS-2027-0001</div>
+            </div>
+            <div id="receiptQrCode" class="p-1 bg-white rounded-lg border border-slate-200"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <span class="text-slate-400 block font-semibold">Participant Name</span>
+              <strong class="text-slate-900 text-sm" id="resName">--</strong>
+            </div>
+            <div>
+              <span class="text-slate-400 block font-semibold">Designation</span>
+              <strong class="text-slate-900 text-sm" id="resDesignation">--</strong>
+            </div>
+            <div>
+              <span class="text-slate-400 block font-semibold">Institution</span>
+              <strong class="text-slate-900" id="resInstitution">--</strong>
+            </div>
+            <div>
+              <span class="text-slate-400 block font-semibold">Email & Phone</span>
+              <strong class="text-slate-900" id="resContact">--</strong>
+            </div>
+            <div>
+              <span class="text-slate-400 block font-semibold">Paper Presentation</span>
+              <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold" id="resPaperBadge">--</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block font-semibold">Registration Fee</span>
+              <strong class="text-emerald-700 text-sm font-black" id="resAmount">₹500</strong>
+            </div>
+            <div class="col-span-2">
+              <span class="text-slate-400 block font-semibold">Transaction / UTR Reference ID</span>
+              <code class="font-mono font-bold text-slate-800 text-sm" id="resTransaction">--</code>
+            </div>
+            <div class="col-span-2 pt-2 border-t border-slate-200 text-[11px] text-slate-500">
+              Paid to: <strong class="text-slate-800">AMET UNIVERSITY</strong> • Union Bank of India (Shollingnallur) •
+              A/C: <span class="font-mono">510101004153171</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Actions -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <button onclick="printReceipt()"
+            class="flex-1 py-3 px-4 rounded-xl bg-amet-blue hover:bg-amet-navy text-white text-sm font-bold flex items-center justify-center gap-2 shadow-md transition">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Print / Save Receipt PDF</span>
+          </button>
+          <button onclick="closeSuccessModal()"
+            class="py-3 px-6 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-semibold transition">
+            Done
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ORGANIZER / COMMITTEE ADMIN DASHBOARD MODAL -->
+  <div id="adminModal"
+    class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div
+      class="bg-white rounded-3xl shadow-2xl max-w-6xl w-full border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col animate-in fade-in zoom-in duration-200">
+
+      <!-- Admin Header -->
+      <div class="bg-amet-blue text-white p-6 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="p-2.5 rounded-xl bg-white/10">
+            <i data-lucide="shield" class="w-6 h-6 text-amet-gold"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-xl">AMET CSE Committee Administration Portal</h3>
+            <div class="text-xs text-slate-300">Manage conference submissions, view payment proofs & export reports
+            </div>
+          </div>
+        </div>
+        <button onclick="closeAdminModal()" class="text-slate-300 hover:text-white p-2">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Passcode Screen (If not authenticated) -->
+      <div id="adminLoginScreen" class="p-10 text-center max-w-md mx-auto space-y-4">
+        <div class="w-12 h-12 rounded-full bg-amet-blue/10 text-amet-blue flex items-center justify-center mx-auto">
+          <i data-lucide="key-round" class="w-6 h-6"></i>
+        </div>
+        <h4 class="font-bold text-slate-900 text-lg">Enter Committee Passcode</h4>
+        <p class="text-xs text-slate-500">Authorized access only for Department of CSE faculty & organizing staff.</p>
+        <div class="flex gap-2">
+          <input type="password" id="adminPasscode" placeholder="Enter committee passcode"
+            class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 focus:border-amet-navy focus:ring-2 focus:ring-amet-navy/20 outline-none text-sm">
+          <button onclick="authenticateAdmin()"
+            class="px-5 py-2.5 rounded-xl bg-amet-blue hover:bg-amet-navy text-white text-sm font-semibold transition">
+            Unlock
+          </button>
+        </div>
+        <div id="adminLoginError" class="text-xs text-rose-500 hidden">Invalid Passcode. Please try again.</div>
+      </div>
+
+      <!-- Dashboard Content (After login) -->
+      <div id="adminDashboardScreen" class="hidden flex-1 flex flex-col overflow-hidden">
+
+        <!-- Stats Toolbar -->
+        <div class="p-6 bg-slate-50 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-white border border-slate-200">
+            <span class="text-xs text-slate-400 font-bold uppercase">Total Registrations</span>
+            <div class="font-display font-extrabold text-2xl text-amet-blue mt-1" id="statTotalReg">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-slate-200">
+            <span class="text-xs text-slate-400 font-bold uppercase">Paper Presenters</span>
+            <div class="font-display font-extrabold text-2xl text-emerald-600 mt-1" id="statPaperPres">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-slate-200">
+            <span class="text-xs text-slate-400 font-bold uppercase">Attendees Only</span>
+            <div class="font-display font-extrabold text-2xl text-indigo-600 mt-1" id="statAttendees">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-slate-400 font-bold uppercase">Export Data</span>
+              <div class="text-xs text-slate-500 mt-0.5">Excel Spreadsheet</div>
+            </div>
+            <button onclick="exportCSV()"
+              class="p-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition flex items-center gap-1.5 text-xs font-bold shadow-sm">
+              <i data-lucide="download" class="w-4 h-4"></i> Export CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-white">
+          <div class="flex items-center gap-2 flex-1 max-w-sm">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400"></i>
+            <input type="text" id="adminSearchInput" oninput="filterRegistrations()"
+              placeholder="Search by name, email, ID, or institution..." class="w-full text-xs outline-none py-1">
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="adminTrackFilter" onchange="filterRegistrations()" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 outline-none"><option value="">All Themes</option><option value="Artificial Intelligence">Artificial Intelligence &amp; Intelligent Computing</option><option value="Data Science">Data Science &amp; Emerging Technologies</option></select>
+            <select id="adminStatusFilter" onchange="filterRegistrations()"
+              class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 outline-none">
+              <option value="">All Payment Status</option>
+              <option value="Verified">Payment Verified</option>
+              <option value="Pending Verification">Pending</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="flex-1 overflow-auto p-4">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-100 text-slate-700 sticky top-0 uppercase tracking-wider font-bold">
+              <tr>
+                <th class="p-3">ID & Date</th>
+                <th class="p-3">Participant</th>
+                <th class="p-3">Category</th>
+                <th class="p-3">Paper / Track</th>
+                <th class="p-3">Fee & Mode</th>
+                <th class="p-3">Documents</th>
+                <th class="p-3 text-right">Status Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody" class="divide-y divide-slate-200">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+          <div id="adminEmptyMessage" class="text-center py-12 text-slate-400 hidden">
+            No registration records found.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer id="contact" class="bg-slate-900 text-slate-400 text-xs py-14 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="md:col-span-2 space-y-4">
+        <div class="flex items-center gap-3"><img src="assets/logos/amet-logo.png" alt="AMET University" class="h-10 w-auto object-contain bg-white p-1 rounded-lg"></div>
+        <div><div class="font-display font-bold text-white text-base">AMET UNIVERSITY</div><div class="text-slate-300">Organised by the Department of Computer Science and Engineering (CSE)</div></div>
+        <p class="max-w-md text-slate-400 leading-relaxed">Academy of Maritime Education and Training (AMET)<br>135, East Coast Road, Kanathur, Chennai – 603 112, Tamil Nadu, India.</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-white text-sm mb-3">Quick Links</h4>
+        <ul class="space-y-2"><li><a href="#about" class="hover:text-white transition">Conference Overview</a></li><li><a href="#tracks" class="hover:text-white transition">Call for Papers</a></li><li><a href="#dates" class="hover:text-white transition">Submission Timelines</a></li><li><a href="#fees" class="hover:text-white transition">Registration Fee (₹500)</a></li><li><a href="#register" class="hover:text-white transition">Online Registration</a></li></ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-white text-sm mb-3">Organizing Committee</h4>
+        <div class="space-y-2 text-slate-400"><div>Email: <a href="mailto:hodcse@ametuniv.ac.in" class="text-amet-gold hover:underline">hodcse@ametuniv.ac.in</a></div><div>Auditorium: Shri Janakiraman Auditorium</div><div class="pt-2 text-slate-500 text-[11px]">Payment Payee: <strong>AMET UNIVERSITY</strong><br>Union Bank of India, Shollingnallur.</div></div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row justify-between items-center gap-4 text-slate-500"><div>&copy; 2027 Department of CSE, AMET University. All rights reserved.</div><div class="flex gap-4"><button onclick="openAdminModal()" class="hover:text-slate-300">Staff Portal</button><span>•</span><a href="#register" class="hover:text-slate-300">Participant Desk</a></div></div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+
+</html>
